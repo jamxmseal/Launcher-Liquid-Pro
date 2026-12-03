@@ -127,10 +127,19 @@ class MainActivity : Activity() {
             for (ri in ris) arr.put(JSONObject().apply { put("pkg", ri.activityInfo.packageName); put("label", ri.loadLabel(pm).toString()) })
             return arr.toString()
         }
-        @JavascriptInterface fun launchApp(pkg: String): Boolean = try {
-            val i = packageManager.getLaunchIntentForPackage(pkg) ?: return false
-            i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK); startActivity(i); true
-        } catch (_: Exception) { false }
+        @JavascriptInterface
+fun launchApp(pkg: String): Boolean {
+    return try {
+        val i = packageManager.getLaunchIntentForPackage(pkg)
+            ?: return false
+
+        i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        startActivity(i)
+        true
+    } catch (_: Exception) {
+        false
+    }
+}
         @JavascriptInterface fun openAppInfo(pkg: String) = startActivity(Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS).setData(Uri.parse("package:$pkg")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         @JavascriptInterface fun uninstallApp(pkg: String) = startActivity(Intent(Intent.ACTION_DELETE).setData(Uri.parse("package:$pkg")).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
         @JavascriptInterface fun shareApp(pkg: String) = startActivity(Intent.createChooser(Intent(Intent.ACTION_SEND).apply { type = "text/plain"; putExtra(Intent.EXTRA_TEXT, "https://play.google.com/store/apps/details?id=$pkg") }, "Bagikan").addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
