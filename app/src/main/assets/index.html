@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Liquid Launcher</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <div id="home" class="screen">
+    <div id="pages-wrap">
+      <div id="pages-container"></div>
+      <!-- Ini overlay untuk nge-drag & resize widget -->
+      <div id="widget-overlay"></div> 
+    </div>
+    <div id="dock"></div>
+    <!-- Batang iPhone -->
+    <div id="iphone-bar-container"><div id="iphone-bar"></div></div>
+  </div>
+
+  <div id="drawer" class="screen hidden">
+    <div id="drawer-header" class="glass"><input id="search-input" type="text" placeholder="Cari aplikasi…"></div>
+    <div id="app-list"></div>
+  </div>
+
+  <div id="ctx-menu" class="glass hidden"></div>
+
+  <div id="settings" class="screen hidden">
+    <div class="settings-sheet glass">
+      <div class="sheet-header"><h2>Pengaturan</h2><button id="settings-close" class="icon-btn">✕</button></div>
+      <div id="settings-content"></div>
+    </div>
+  </div>
+
+  <div id="folder-view" class="screen hidden">
+    <div class="folder-panel glass">
+      <div class="sheet-header"><input id="folder-name-input" class="folder-name"><button id="folder-close" class="icon-btn">✕</button></div>
+      <div id="folder-apps" class="apps-grid"></div>
+    </div>
+  </div>
+
+  <div id="rename-dialog" class="screen hidden">
+    <div class="dialog glass">
+      <h3 id="rename-title">Ubah Nama</h3><input id="rename-input" type="text">
+      <div class="dialog-actions"><button id="rename-cancel">Batal</button><button id="rename-ok">Simpan</button></div>
+    </div>
+  </div>
+  <div id="drag-ghost" class="drag-ghost hidden"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
